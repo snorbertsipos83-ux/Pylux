@@ -38,6 +38,7 @@
 		A1000129 /* PyluxLoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000130 /* PyluxLoginService.swift */; };
 		A1000131 /* LoginWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000132 /* LoginWebView.swift */; };
 		A1000140 /* ChiakiAudioOutputIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = A1000142 /* ChiakiAudioOutputIOS.m */; };
+		A9F00012 /* PyluxVoicePitch.m in Sources */ = {isa = PBXBuildFile; fileRef = A9F00011 /* PyluxVoicePitch.m */; };
 		A1000145 /* PyluxAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000146 /* PyluxAppDelegate.swift */; };
 		A1000147 /* StreamTouchControlsOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000148 /* StreamTouchControlsOverlay.swift */; };
 		A1000151 /* StreamRumbleFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000152 /* StreamRumbleFeedback.swift */; };
@@ -110,6 +111,8 @@
 		A1000132 /* LoginWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginWebView.swift; sourceTree = "<group>"; };
 		A1000141 /* ChiakiAudioOutputIOS.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChiakiAudioOutputIOS.h; sourceTree = "<group>"; };
 		A1000142 /* ChiakiAudioOutputIOS.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ChiakiAudioOutputIOS.m; sourceTree = "<group>"; };
+		A9F00010 /* PyluxVoicePitch.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PyluxVoicePitch.h; sourceTree = "<group>"; };
+		A9F00011 /* PyluxVoicePitch.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PyluxVoicePitch.m; sourceTree = "<group>"; };
 		A1000146 /* PyluxAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PyluxAppDelegate.swift; sourceTree = "<group>"; };
 		A1000148 /* StreamTouchControlsOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamTouchControlsOverlay.swift; sourceTree = "<group>"; };
 		A1000152 /* StreamRumbleFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamRumbleFeedback.swift; sourceTree = "<group>"; };
@@ -204,6 +207,8 @@
 				A1000017 /* ChiakiSessionBridge.m */,
 				A1000141 /* ChiakiAudioOutputIOS.h */,
 				A1000142 /* ChiakiAudioOutputIOS.m */,
+				A9F00010 /* PyluxVoicePitch.h */,
+				A9F00011 /* PyluxVoicePitch.m */,
 				A1000190 /* PyluxChiakiLog.h */,
 				A1000191 /* PyluxChiakiLog.m */,
 				A1000100 /* DiscoveryBridge.h */,
@@ -372,6 +377,7 @@
 				A1000192 /* PyluxChiakiLog.m in Sources */,
 				A1000005 /* ChiakiSessionBridge.m in Sources */,
 				A1000140 /* ChiakiAudioOutputIOS.m in Sources */,
+				A9F00012 /* PyluxVoicePitch.m in Sources */,
 				A1000007 /* VideoDecoder.m in Sources */,
 				A1000008 /* SessionEventReceiver.m in Sources */,
 				A1000201 /* PictureInPictureManager.swift in Sources */,

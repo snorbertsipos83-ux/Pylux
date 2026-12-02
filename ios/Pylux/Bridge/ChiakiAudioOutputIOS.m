@@ -2,6 +2,7 @@
 // PCM playback: Chiaki decodes Opus to int16; we buffer and feed AudioQueue (pull callback, ring buffer).
 
 #import "ChiakiAudioOutputIOS.h"
+#import "PyluxVoicePitch.h"
 #import <AVFoundation/AVFoundation.h>
 #import <AudioToolbox/AudioToolbox.h>
 #import <dispatch/dispatch.h>
@@ -142,6 +143,7 @@ void ios_chiaki_audio_output_settings(uint32_t channels, uint32_t rate, void *pt
         return;
 
     ao->channels = channels;
+    pylux_voice_pitch_set_format(channels, rate); // Magyar feliratfordítás: voice pitch hint
 
     run_on_main(^{
         audio_teardown(ao);
@@ -206,6 +208,7 @@ void ios_chiaki_audio_output_frame(int16_t *buf, size_t total_interleaved_sample
     if (!ao || !buf || total_interleaved_samples == 0)
         return;
     ring_push(ao, buf, total_interleaved_samples * sizeof(int16_t));
+    pylux_voice_pitch_push(buf, total_interleaved_samples); // Magyar feliratfordítás
 }
 
 void ios_chiaki_opus_frame_bridge(int16_t *buf, size_t samples_per_channel, void *user) {

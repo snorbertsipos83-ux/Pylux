@@ -65,7 +65,7 @@ enum SubtitleKeys {
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [
             enabled: true,
-            provider: SubtitleProvider.deepl.rawValue,
+            provider: SubtitleProvider.claude.rawValue,
             claudeModel: defaultClaudeModel,
             speak: false,
             speechRate: 0.52,
@@ -269,7 +269,7 @@ final class SubtitleTranslator: NSObject, ObservableObject {
 
     private func translate(_ english: String, norm: String) {
         let defaults = UserDefaults.standard
-        let provider = SubtitleProvider(rawValue: defaults.string(forKey: SubtitleKeys.provider) ?? "") ?? .deepl
+        let provider = SubtitleProvider(rawValue: defaults.string(forKey: SubtitleKeys.provider) ?? "") ?? .claude
         let context = history.suffix(3).joined(separator: "\n")
         requestSeq += 1
         let seq = requestSeq
@@ -549,7 +549,7 @@ struct SubtitleOverlayView: View {
 
 struct SubtitleSettingsView: View {
     @AppStorage(SubtitleKeys.enabled) private var enabled = true
-    @AppStorage(SubtitleKeys.provider) private var provider = SubtitleProvider.deepl.rawValue
+    @AppStorage(SubtitleKeys.provider) private var provider = SubtitleProvider.claude.rawValue
     @AppStorage(SubtitleKeys.deeplKey) private var deeplKey = ""
     @AppStorage(SubtitleKeys.claudeKey) private var claudeKey = ""
     @AppStorage(SubtitleKeys.claudeModel) private var claudeModel = SubtitleKeys.defaultClaudeModel
@@ -670,7 +670,7 @@ extension SubtitleTranslator {
     /// One-off translation used by the settings screen's test button.
     static func testTranslate(_ text: String, completion: @escaping (String) -> Void) {
         let defaults = UserDefaults.standard
-        let provider = SubtitleProvider(rawValue: defaults.string(forKey: SubtitleKeys.provider) ?? "") ?? .deepl
+        let provider = SubtitleProvider(rawValue: defaults.string(forKey: SubtitleKeys.provider) ?? "") ?? .claude
         let handle: (Result<String, Error>) -> Void = { result in
             switch result {
             case .success(let hu): completion("✅ \(text)\n→ \(hu)")

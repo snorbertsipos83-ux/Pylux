@@ -125,6 +125,9 @@ struct StreamView: View {
             .ignoresSafeArea()
             .allowsHitTesting(true)
 
+            // Magyar feliratfordítás (Hungarian subtitle overlay)
+            SubtitleOverlayView()
+
             // Performance stats overlay: single top-centered row. Stays visible while
             // toggled on and connected, independent of the auto-hiding control bar.
             if showStats, isConnected {

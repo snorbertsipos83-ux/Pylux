@@ -363,6 +363,15 @@ struct SettingsView: View {
                 supportSection
             }
 
+            // Magyar feliratfordítás
+            Section {
+                NavigationLink {
+                    SubtitleSettingsView()
+                } label: {
+                    Label("Magyar feliratfordítás", systemImage: "captions.bubble")
+                }
+            }
+
             // 2. General
             generalSection
 

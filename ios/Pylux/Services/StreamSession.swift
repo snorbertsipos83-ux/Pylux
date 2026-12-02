@@ -483,6 +483,11 @@ final class StreamSession: ObservableObject {
                 ? PyluxVideoCodec(rawValue: 1)!
                 : PyluxVideoCodec(rawValue: 0)!
         )
+        // Magyar feliratfordítás: sample decoded frames for subtitle OCR.
+        SubtitleTranslator.shared.reset()
+        decoder.frameCallback = { pixelBuffer, _ in
+            SubtitleTranslator.shared.offer(pixelBuffer)
+        }
 
         var cInfo = ChiakiSessionBridgeConnectInfo()
         var err: Int32 = 0
@@ -679,6 +684,11 @@ final class StreamSession: ObservableObject {
                 ? PyluxVideoCodec(rawValue: 1)!
                 : PyluxVideoCodec(rawValue: 0)!
         )
+        // Magyar feliratfordítás: sample decoded frames for subtitle OCR.
+        SubtitleTranslator.shared.reset()
+        decoder.frameCallback = { pixelBuffer, _ in
+            SubtitleTranslator.shared.offer(pixelBuffer)
+        }
 
         var accountIdBytes = [UInt8](repeating: 0, count: 8)
         if let accountIdB64 = connectInfo.psnAccountId, !accountIdB64.isEmpty,

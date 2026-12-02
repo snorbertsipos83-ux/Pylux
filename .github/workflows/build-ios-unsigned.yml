@@ -1,0 +1,123 @@
+# Pylux HU — unsigned iOS build for sideloading (Sideloadly / SideStore / AltStore)
+#
+# Builds the iOS app WITHOUT code signing and uploads "Pylux-HU.ipa" as a workflow artifact.
+# No Apple developer account or secrets are needed here: Sideloadly signs the IPA with your
+# own (free) Apple ID when you install it on the iPhone.
+#
+# Runs on every push to the magyar-felirat branch, or manually from the Actions tab.
+
+name: Build iOS IPA (unsigned, sideload)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - magyar-felirat
+
+concurrency:
+  group: build-ios-unsigned-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build unsigned IPA
+    runs-on: macos-26
+    timeout-minutes: 120
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Extract version
+        id: extract_version
+        uses: ./.github/actions/extract-version
+
+      - name: Install build dependencies
+        run: |
+          retry() {
+            local attempts="$1"; shift; local n=1
+            until "$@"; do
+              if [ "$n" -ge "$attempts" ]; then echo "Command failed after $n attempts: $*"; return 1; fi
+              sleep $((n * 15)); n=$((n + 1))
+            done
+          }
+          retry 4 brew install cmake ninja protobuf@29 python-setuptools
+          pip3 install --user --break-system-packages 'protobuf>=5,<6'
+          echo "$(brew --prefix)/opt/protobuf@29/bin" >> "$GITHUB_PATH"
+
+      - name: Download iOS toolchain
+        working-directory: ios
+        run: |
+          if [ ! -f ios.toolchain.cmake ]; then
+            curl -sL -o ios.toolchain.cmake \
+              https://raw.githubusercontent.com/leetal/ios-cmake/master/ios.toolchain.cmake
+          fi
+
+      - name: Build chiaki-lib (device)
+        working-directory: ios
+        run: |
+          cmake -S . -B build-iphoneos -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE=ios.toolchain.cmake \
+            -DPLATFORM=OS64 \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DUSE_LIBIDN2=OFF \
+            -DCURL_USE_LIBPSL=OFF \
+            -DUSE_NGHTTP2=OFF \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+          cmake --build build-iphoneos --config Release --target chiaki-lib
+
+      - name: Create combined static library
+        working-directory: ios
+        run: |
+          find build-iphoneos -name "*.a" -print0 | \
+            xargs -0 libtool -static -o build-iphoneos/libchiaki_complete.a
+
+      - name: Build app (no code signing)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -project Pylux.xcodeproj \
+            -scheme Pylux \
+            -sdk iphoneos \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build-derived/Pylux.xcarchive \
+            -derivedDataPath build-derived \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            DEVELOPMENT_TEAM="" \
+            PRODUCT_BUNDLE_IDENTIFIER=hu.snorbert.pyluxhu \
+            MARKETING_VERSION="${{ steps.extract_version.outputs.version }}" \
+            CURRENT_PROJECT_VERSION="${{ steps.extract_version.outputs.semver_build_id }}" \
+            | tee build-derived-xcodebuild.log | grep -E "error:|warning: .*Subtitle|BUILD|ARCHIVE" || true
+          test -d build-derived/Pylux.xcarchive/Products/Applications/Pylux.app
+
+      - name: Package IPA
+        working-directory: ios
+        run: |
+          APP=build-derived/Pylux.xcarchive/Products/Applications/Pylux.app
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Pylux HU" "$APP/Info.plist" 2>/dev/null || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Pylux HU" "$APP/Info.plist"
+          rm -rf ipa && mkdir -p ipa/Payload
+          cp -R "$APP" ipa/Payload/
+          (cd ipa && zip -qry ../Pylux-HU.ipa Payload)
+          ls -lh Pylux-HU.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pylux-HU-ipa
+          path: ios/Pylux-HU.ipa
+          retention-days: 30
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: ios/build-derived-xcodebuild.log
+          if-no-files-found: ignore

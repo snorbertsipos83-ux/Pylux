@@ -16,6 +16,7 @@
 		A1000007 /* VideoDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = A1000021 /* VideoDecoder.m */; };
 		A1000008 /* SessionEventReceiver.m in Sources */ = {isa = PBXBuildFile; fileRef = A1000023 /* SessionEventReceiver.m */; };
 		A1000009 /* StreamSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000025 /* StreamSession.swift */; };
+		A9F00002 /* SubtitleTranslator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F00001 /* SubtitleTranslator.swift */; };
 		A1000010 /* StreamState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000026 /* StreamState.swift */; };
 		A1000028 /* StreamInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000027 /* StreamInput.swift */; };
 		A1000037 /* StreamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000035 /* StreamView.swift */; };
@@ -81,6 +82,7 @@
 		A1000023 /* SessionEventReceiver.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SessionEventReceiver.m; sourceTree = "<group>"; };
 		A1000024 /* SessionEventReceiver.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SessionEventReceiver.h; sourceTree = "<group>"; };
 		A1000025 /* StreamSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamSession.swift; sourceTree = "<group>"; };
+		A9F00001 /* SubtitleTranslator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleTranslator.swift; sourceTree = "<group>"; };
 		A1000026 /* StreamState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamState.swift; sourceTree = "<group>"; };
 		A1000027 /* StreamInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamInput.swift; sourceTree = "<group>"; };
 		A1000035 /* StreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamView.swift; sourceTree = "<group>"; };
@@ -242,6 +244,7 @@
 				A1000130 /* PyluxLoginService.swift */,
 				A1000127 /* SecureStore.swift */,
 				A1000025 /* StreamSession.swift */,
+				A9F00001 /* SubtitleTranslator.swift */,
 				A1000027 /* StreamInput.swift */,
 				A1000152 /* StreamRumbleFeedback.swift */,
 				A1000160 /* StreamTriggerFeedback.swift */,
@@ -373,6 +376,7 @@
 				A1000008 /* SessionEventReceiver.m in Sources */,
 				A1000201 /* PictureInPictureManager.swift in Sources */,
 				A1000009 /* StreamSession.swift in Sources */,
+				A9F00002 /* SubtitleTranslator.swift in Sources */,
 				A1000010 /* StreamState.swift in Sources */,
 				A1000028 /* StreamInput.swift in Sources */,
 				A1000151 /* StreamRumbleFeedback.swift in Sources */,
